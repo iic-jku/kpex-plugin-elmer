@@ -114,6 +114,19 @@ jobs:
     - name: Run release dependency tests
       run: poetry run pytest --color no -rA
 
+    - name: Test the Elmer wheel alongside Palace
+      if: runner.os == 'Linux'
+      run: |
+        poetry build --format wheel
+        python -m venv "$RUNNER_TEMP/elmer-palace"
+        source "$RUNNER_TEMP/elmer-palace/bin/activate"
+        python -m pip install kpex-plugin-palace
+        # Keep Palace and its selected Gmsh version during Elmer installation.
+        python -m pip freeze > "$RUNNER_TEMP/palace-constraints.txt"
+        python -m pip install -c "$RUNNER_TEMP/palace-constraints.txt" dist/*.whl pytest allure-pytest
+        python -m pip check
+        python -m pytest -q tests/test_exporter.py::test_elmer_solves_the_case
+
   build:
     name: Build distribution 📦s
     needs: test
