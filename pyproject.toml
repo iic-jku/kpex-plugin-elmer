@@ -1,6 +1,6 @@
 [project]
 name = "kpex-plugin-elmer"
-version = "0.3.0"
+version = "0.3.1"
 description = "Elmer FEM electrostatic input from KPEX PEX25D scenes: capacitance matrices by FEM"
 authors = [{ name = "Martin Köhler", email = "info@martinjankoehler.com" }]
 license = "GPL-3.0-or-later"
@@ -15,7 +15,7 @@ classifiers = [
 ]
 dependencies = [
     "kpex>=0.12.0,<1",
-    "kpex-plugin-gmsh>=0.3.0,<0.4",
+    "kpex-plugin-gmsh>=0.3.0,<0.5",
 ]
 
 [project.urls]

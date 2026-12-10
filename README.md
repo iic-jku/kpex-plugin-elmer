@@ -57,7 +57,7 @@ environment with `kpex>=0.12.0` to avoid registering the same exporters twice.
 ## Requirements
 
 - `kpex>=0.12.0,<1` (plugin API `v1` is provisional)
-- `kpex-plugin-gmsh>=0.3.0,<0.4`
+- `kpex-plugin-gmsh>=0.3.0,<0.5`
 
 ## Development
 
