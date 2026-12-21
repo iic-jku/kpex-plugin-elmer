@@ -40,7 +40,8 @@ from kpex import pex25d
 
 def export(scene, tmp_path: Path, prefix: str = '', **options):
     written = pex25d.export(scene, 'elmer', str(tmp_path), prefix=prefix, options=options)
-    return written, Path(written[0]).read_text(), json.loads(Path(written[2]).read_text())
+    return (written, Path(written[0]).read_text(encoding='utf-8'),
+            json.loads(Path(written[2]).read_text(encoding='utf-8')))
 
 
 def sections(sif: str) -> Dict[str, List[str]]:
@@ -110,7 +111,7 @@ def test_elmer_solves_the_case(two_nets, tmp_path: Path):
         subprocess.run(command, cwd=tmp_path, check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     rows = [[float(value) for value in line.split()]
-            for line in (tmp_path / 'cmatrix.dat').read_text().splitlines() if line.strip()]
+            for line in (tmp_path / 'cmatrix.dat').read_text(encoding='utf-8').splitlines() if line.strip()]
     assert len(rows) == 4 and all(len(row) == 4 for row in rows)
     for i in range(4):
         for j in range(4):
