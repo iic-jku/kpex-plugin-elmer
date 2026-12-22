@@ -53,7 +53,9 @@ jobs:
       fail-fast: false
       matrix:
         # The Elmer PPA provides packages for Ubuntu 24.04.
-        os: [ubuntu-24.04, macos-latest, windows-latest]
+        # We currently test on macOS locally because GitHub has limited macOS arm64 capacity.
+        # Restore macos-latest after 6 January 2027 once jobs start reliably.
+        os: [ubuntu-24.04, windows-latest]
         python-version: ['3.12']
 
     env:
